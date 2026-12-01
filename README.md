@@ -191,11 +191,10 @@ as `OPENAI_API_KEY` in the server process environment or as `OpenAI:ApiKey` in t
 .NET user secrets, then restart the host. `OpenAI:Model` overrides the default `gpt-5-mini`.
 The local parser handles common Series questions in legacy fixture mode without an API key.
 
-In Production, the server enables the chat when an API key is configured. The human check protects
-chat and status requests, and chat accepts up to five requests per client IP and 60 across the app
-in each rolling minute per server process. The production app calls its MCP tools in-process.
-The HTTP MCP endpoint is available only in enabled local Development. Set
-`Assistant__Enabled=false` on the host to turn off production chat.
+The public assistant is temporarily disabled. Outside Development, the server does not register
+assistant services or expose chat, status, or HTTP MCP endpoints, even when an API key and
+`Assistant__Enabled=true` are configured. The launcher stays hidden when the status endpoint is
+unavailable. The local Development assistant remains opt-in with `Assistant__Enabled=true`.
 
 ## Abuse protection & ephemeral data
 

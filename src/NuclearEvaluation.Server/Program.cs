@@ -26,11 +26,9 @@ internal class Program
         WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
         bool isDevelopment = builder.Environment.IsDevelopment();
         bool useIsotopeFixtures = builder.Configuration.GetValue<bool>("Sandbox:UseTestFixtures");
-        bool assistantEnabled = isDevelopment
-            ? builder.Configuration.GetValue<bool>("Assistant:Enabled")
-            : builder.Environment.IsProduction()
-                && builder.Configuration.GetValue("Assistant:Enabled", true)
-                && OpenAiAssistantClient.HasConfiguredKey(builder.Configuration);
+        // Public chat is paused; the local Development assistant remains opt-in.
+        bool assistantEnabled =
+            isDevelopment && builder.Configuration.GetValue<bool>("Assistant:Enabled");
         bool localAssistantEnabled = assistantEnabled && isDevelopment;
         if (assistantEnabled)
             builder.Services.AddAssistant(localAssistantEnabled);
